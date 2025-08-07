@@ -1,0 +1,116 @@
+b/* 1. Variables CSS (Opcional, pero muy recomendado) */
+:root {
+    --primary-color: #007bff; /* Un azul para botones y elementos principales */
+    --secondary-color: #6c757d; /* Un gris para texto secundario o bordes */
+    --text-color: #333;
+    --background-color: #f8f9fa;
+    --white-color: #fff;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Reseteo y estilos base */
+* {
+    box-sizing: border-box; /* Asegura que el padding y border no aumenten el ancho total */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif; /* Fuente legible */
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa al menos el 100% del alto de la ventana */
+    margin: 0;
+}
+
+/* 3. Estilos específicos para el formulario */
+.registration-container {
+    background-color: var(--white-color);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 400px; /* Ancho máximo para que no sea demasiado grande en pantallas amplias */
+}
+
+.registration-form h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.registration-form p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--secondary-color);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative; /* Para el icono de mostrar/ocultar contraseña */
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    outline: none; /* Elimina el contorno azul al hacer foco */
+    transition: border-color 0.3s ease; /* Transición suave para el borde */
+}
+
+.input-group input[type="email"]:focus,
+.input-group input[type="password"]:focus {
+    border-color: var(--primary-color);
+}
+
+/* Estilos específicos para el grupo de contraseña */
+.password-group .toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 60%; /* Ajusta esto si el input o label tienen diferente altura */
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--secondary-color);
+}
+
+.password-group .toggle-password i {
+    font-size: 18px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Transición suave para el botón */
+}
+
+.submit-button:hover {
+    background-color: #0056b3; /* Un azul un poco más oscuro al pasar el ratón */
+}
+
+/* 4. Medias queries para responsividad (Opcional, si lo necesitas) */
+@media (max-width: 600px) {
+    .registration-container {
+        margin: 20px; /* Margen en pantallas pequeñas para que no se pegue a los bordes */
+        padding: 20px;
+    }
+}

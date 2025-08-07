@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probar Registro de Usuario</title>
+    <style>
+        /* Estilos CSS para una apariencia atractiva y responsiva */
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a202c; /* Color de fondo oscuro */
+            color: #e2e8f0; /* Color de texto claro */
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #2d3748; /* Color de fondo del contenedor */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        h1 {
+            color: #63b3ed; /* Azul claro para el título */
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #a0aec0; /* Gris claro para las etiquetas */
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: calc(100% - 20px); /* Ajuste para padding */
+            padding: 12px 10px;
+            border: 1px solid #4a5568; /* Borde gris oscuro */
+            border-radius: 8px;
+            background-color: #2d3748; /* Mismo color de fondo que el contenedor */
+            color: #e2e8f0;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #63b3ed; /* Borde azul al enfocar */
+            box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.5); /* Sombra azul al enfocar */
+        }
+        button {
+            background-color: #4299e1; /* Azul principal para el botón */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        button:hover {
+            background-color: #3182ce; /* Azul más oscuro al pasar el ratón */
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        #responseMessage {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none; /* Oculto por defecto */
+        }
+        .success {
+            background-color: #48bb78; /* Verde para éxito */
+            color: white;
+        }
+        .error {
+            background-color: #ef4444; /* Rojo para error */
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registrar Nuevo Usuario</h1>
+        <form id="registroForm">
+            <div class="form-group">
+                <label for="nombreUsuario">Nombre de Usuario:</label>
+                <input type="text" id="nombreUsuario" value="testuser" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" value="test@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="contrasena">Contraseña:</label>
+                <input type="password" id="contrasena" value="password123" required>
+            </div>
+            <button type="submit">Registrar</button>
+        </form>
+        <div id="responseMessage"></div>
+    </div>
+
+    <script>
+        // Obtener el formulario por su ID
+        const registroForm = document.getElementById('registroForm');
+        const responseMessageDiv = document.getElementById('responseMessage');
+
+        // Escuchar el evento 'submit' del formulario
+        registroForm.addEventListener('submit', async function(e) {
+            e.preventDefault(); // Prevenir el envío tradicional del formulario
+
+            // Obtener los valores de los campos
+            const nombre_usuario = document.getElementById('nombreUsuario').value.trim(); // Corregido ID
+            const email = document.getElementById('email').value.trim();
+            const contrasena = document.getElementById('contrasena').value.trim();
+
+            // La URL de tu backend FastAPI para el endpoint de registro
+            const Urlapi = 'http://127.0.0.1:8000/register';
+; // Esta es la URL correcta de tu endpoint de FastAPIt-end/main.html'; // Asegúrate de que esta URL sea correcta
+
+            try {
+                const response = await fetch(Urlapi, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json', // Importante: enviar JSON
+                    },
+                    // Convertir los datos a una cadena JSON
+                    body: JSON.stringify({ nombre_usuario, email, contrasena })
+                });
+
+                const result = await response.json(); // Intentar parsear la respuesta como JSON
+
+                // Mostrar el mensaje de respuesta en el div
+                responseMessageDiv.style.display = 'block'; // Hacer visible el div de mensajes
+
+                if (response.ok) { // Si el estado de la respuesta es 2xx (éxito)
+                    responseMessageDiv.className = 'success';
+                    responseMessageDiv.textContent = result.mensaje || 'Registro exitoso.';
+                    registroForm.reset(); // Opcional: limpiar el formulario al éxito
+                    // También podrías mostrar los datos del usuario registrado si los devuelve el backend
+                    // console.log("Usuario registrado:", result.usuario_registrado);
+                } else { // Si el estado de la respuesta es 4xx o 5xx (error)
+                    responseMessageDiv.className = 'error';
+                    // FastAPI a menudo devuelve errores con un campo 'detail'
+                    responseMessageDiv.textContent = result.detail || result.mensaje || 'Error desconocido al registrar.';
+                    console.error('Error del backend:', result);
+                }
+
+            } catch (error) {
+                // Capturar errores de red o de fetch
+                responseMessageDiv.style.display = 'block';
+                responseMessageDiv.className = 'error';
+                responseMessageDiv.textContent = 'Error al conectar con el servidor. Asegúrate de que el backend esté ejecutándose.';
+                console.error('Error de fetch:', error);
+            }
+        });
+    </script>
+</body>
+</html>
